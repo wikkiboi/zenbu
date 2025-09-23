@@ -2,7 +2,7 @@ import { Anime } from "../types";
 import ImageWithTitle from "./image-with-title";
 import { Link, useNavigate } from "@tanstack/react-router";
 import AnimeModal from "./anime-modal";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { scrollToTop } from "../helper";
 interface AnimeElementProps {
   animeData?: Anime[];
@@ -40,7 +40,7 @@ export default function AnimeElements({
   );
 
   return (
-    <AnimatePresence>
+    <>
       {uniqueData && !isLoading
         ? uniqueData.map((anime: Anime) => {
             return (
@@ -107,6 +107,6 @@ export default function AnimeElements({
         : Array.from({ length: elementCount }, (_, index) => (
             <ListSkeleton key={index} />
           ))}
-    </AnimatePresence>
+    </>
   );
 }

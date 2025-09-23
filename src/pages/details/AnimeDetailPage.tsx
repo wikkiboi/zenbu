@@ -4,7 +4,6 @@ import { fetchAnime } from "../../api/fetch/fetchAnime";
 import { toast } from "sonner";
 import { Suspense, useEffect, useState } from "react";
 import { scrollToTop } from "../../helper";
-import LoadingBar from "../../components/loading-bar";
 import Synopsis from "../../components/anime-synopsis";
 import AnimePrimaryStats from "./modules/anime-primary-stats";
 import AnimeExternalLinks from "./modules/anime-external-links";
@@ -12,6 +11,7 @@ import AnimeRelatedEntries from "./modules/anime-related-entries";
 import AnimeInformation from "./modules/anime-information";
 import TrailerModalButton from "./modules/trailer/trailer-modal-button";
 import TrailerDialog from "./modules/trailer/trailer-dialog";
+import { motion } from "framer-motion";
 
 const animeRouteApi = getRouteApi("/anime/$animeId");
 
@@ -32,7 +32,7 @@ export default function AnimeDetailPage() {
     }
   }, [parsedId, navigate]);
 
-  const { data, isLoading, isFetching, isError, error } = useQuery({
+  const { data, isError, error } = useQuery({
     queryKey: ["anime", animeId],
     queryFn: () => fetchAnime(parsedId),
     enabled: !!parsedId && !isNaN(parsedId),
@@ -51,18 +51,22 @@ export default function AnimeDetailPage() {
   return (
     <>
       <Suspense fallback={<div className="skeleton"></div>}>
-        <LoadingBar isLoading={isLoading} isFetching={isFetching} />
         {animeData && (
-          <div className="max-w-screen-lg mx-auto">
-            <div className="w-full mb-3">
-              <h1 className="font-bold text-2xl lg:text-3xl hidden md:block mb-3">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.99 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="max-w-prose mx-auto"
+          >
+            <section className="mb-3">
+              <h1 className="font-bold text-xl lg:text-2xl hidden md:block mb-3">
                 {animeData.title}
               </h1>
               <div className="flex gap-4 sm:gap-2">
-                <div className="flex-shrink-0 w-3/5 sm:w-1/3">
+                <div className="flex-shrink-0 w-1/3 max-sm:w-1/2">
                   <img
                     src={animeData.images.webp.large_image_url}
-                    className="rounded"
+                    className="rounded-lg"
                   />
                 </div>
 
@@ -114,8 +118,8 @@ export default function AnimeDetailPage() {
                   <AnimeExternalLinks animeData={animeData} />
                 </div>
               </div>
-            </div>
-            <section className="rounded bg-base-100 p-2 mb-4">
+            </section>
+            <section className="rounded-lg bg-base-100 mb-4">
               <Synopsis
                 synopsis={animeData.synopsis ?? "No synopsis available"}
               />
@@ -124,7 +128,7 @@ export default function AnimeDetailPage() {
               <AnimeInformation animeData={animeData} />
             </div>
             <AnimeRelatedEntries animeData={animeData} />
-          </div>
+          </motion.div>
         )}
       </Suspense>
       <TrailerDialog

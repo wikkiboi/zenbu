@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function Synopsis({
   synopsis = "No synopsis available",
@@ -8,12 +8,8 @@ export default function Synopsis({
 }) {
   const [expandedSynopsis, setExpandedSynopsis] = useState(false);
 
-  useEffect(() => {
-    return () => {};
-  }, []);
-
   return (
-    <>
+    <section className="py-2 px-4">
       <h2 className="font-bold text-lg">Synopsis</h2>
       <p
         className={`${
@@ -38,6 +34,6 @@ export default function Synopsis({
           <ChevronDown className="size-6" />
         )}
       </button>
-    </>
+    </section>
   );
 }

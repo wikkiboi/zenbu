@@ -4,6 +4,7 @@ import Body from "./Body";
 import Footer from "./Footer";
 import { ErrorBoundary } from "react-error-boundary";
 import { Suspense } from "react";
+import PageTransition from "../components/page-transition";
 
 export default function PageLayout() {
   return (
@@ -16,7 +17,9 @@ export default function PageLayout() {
               <span className="loading loading-spinner text-primary"></span>
             }
           >
-            <Outlet />
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
           </Suspense>
         </ErrorBoundary>
       </Body>

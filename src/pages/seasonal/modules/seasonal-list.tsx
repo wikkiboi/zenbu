@@ -5,7 +5,6 @@ import YearFilterButton from "./year-filter-button";
 import { fetchSeasonalAnime } from "../../../api/fetch";
 import AnimeElements from "../../../components/anime-elements";
 import ButtonRowSkeleton from "../../../components/ButtonRowSkeleton";
-import LoadingBar from "../../../components/loading-bar";
 import PageButtons from "../../../components/pagination/page-buttons";
 import ButtonRow from "../../../layout/ButtonRow";
 import ListLayout from "../../../layout/ListLayout";
@@ -32,7 +31,6 @@ export default function SeasonalList({ year, season, page }: SeasonalParams) {
 
   return (
     <>
-      <LoadingBar isLoading={isLoading} isFetching={isFetching} />
       <div className="flex flex-col">
         {pagination ? (
           <ButtonRow>

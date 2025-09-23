@@ -6,7 +6,6 @@ import TypeButtons from "./type-buttons";
 import { HomeParams } from "../Homepage";
 import ButtonRow from "../../../layout/ButtonRow";
 import ListLayout from "../../../layout/ListLayout";
-import LoadingBar from "../../../components/loading-bar";
 import ButtonRowSkeleton from "../../../components/ButtonRowSkeleton";
 import { toast } from "sonner";
 
@@ -31,7 +30,6 @@ export default function AiringList({ page, type }: HomeParams) {
 
   return (
     <>
-      <LoadingBar isLoading={isLoading} isFetching={isFetching} />
       <div className="flex flex-col">
         {pagination ? (
           <ButtonRow>

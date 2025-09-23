@@ -8,6 +8,7 @@ import searchIcon from "../svg/magnifying-glass.svg";
 import dropdownIcon from "../svg/dropdown-icon.svg";
 import { useState, useRef, useEffect } from "react";
 import { scrollToTop } from "../helper";
+import LoadingBar from "../components/loading-bar";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -185,6 +186,7 @@ export default function Header() {
           )}
         </div>
       </nav>
+      <LoadingBar />
     </header>
   );
 }

@@ -17,10 +17,12 @@ export default function AnimeRelatedEntries({
 }: AnimeRelatedEntriesProps) {
   const [expandedRelations, setExpandedRelations] = useState(false);
 
+  console.log(animeData.relations);
+
   return (
-    <section className="bg-base-100 rounded p-2">
+    <section className="bg-base-100 rounded-lg py-3 px-4">
       <h1 className="font-bold mb-1">Related Entries</h1>
-      {animeData.relations &&
+      {animeData.relations && animeData.relations.length > 0 ? (
         animeData.relations.map((relation) => {
           if (isKeyRelation(relation.relation)) {
             return (
@@ -34,7 +36,7 @@ export default function AnimeRelatedEntries({
                           <Link
                             onClick={() => scrollToTop("instant")}
                             to={`../${entry.mal_id}`}
-                            className="text-blue-400 text-xs hover:underline"
+                            className="text-primary text-xs hover:underline"
                           >
                             {entry.name}
                           </Link>
@@ -75,7 +77,8 @@ export default function AnimeRelatedEntries({
                       <>
                         <Link
                           to={`../${entry.mal_id}`}
-                          className="text-blue-400 truncate hover:underline"
+                          onClick={() => scrollToTop("instant")}
+                          className="text-primary truncate hover:underline"
                         >
                           {entry.name}
                         </Link>
@@ -92,7 +95,12 @@ export default function AnimeRelatedEntries({
               })}
             </ul>
           );
-        })}
+        })
+      ) : (
+        <section className="text-sm text-zinc-400">
+          No related entries found.
+        </section>
+      )}
       {animeData.relations?.some((r) => !isKeyRelation(r.relation)) && (
         <button
           onClick={() => setExpandedRelations(!expandedRelations)}

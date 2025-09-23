@@ -1,12 +1,11 @@
-interface LoadingBarProps {
-  isLoading: boolean;
-  isFetching: boolean;
-}
-export default function LoadingBar({ isLoading, isFetching }: LoadingBarProps) {
+import { useIsFetching } from "@tanstack/react-query";
+
+export default function LoadingBar() {
+  const isFetching = useIsFetching();
   return (
     <>
-      {(isLoading || isFetching) && (
-        <div className="absolute top-0 left-0 w-full h-1 bg-accent animate-fadePulse"></div>
+      {isFetching == 1 && (
+        <div className="absolute w-full h-1 bg-accent animate-fadePulse"></div>
       )}
     </>
   );

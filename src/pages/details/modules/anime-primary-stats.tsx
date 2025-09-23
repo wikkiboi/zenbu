@@ -20,35 +20,35 @@ export default function AnimePrimaryStats({
   }
 
   return (
-    <div className="flex flex-col sm:flex-row sm:self-start sm:p-2 sm:bg-base-100 rounded gap-2 w-full">
-      <div className="flex flex-col max-sm:items-end max-sm:border-transparent border-r border-zinc-400 text-center sm:p-0.5 sm:px-3">
-        <h2 className="text-lg leading-6 lg:text-xl">Score</h2>
-        <h3 className="flex flex-row items-center justify-center sm:pr-1.5 text-xl lg:text-3xl font-bold leading-6 lg:leading-6 lg:mb-2">
+    <div className="flex flex-col sm:flex-row sm:self-start p-2 mt-0.5 sm:bg-base-100 max-sm:px-2 rounded-lg gap-2 w-full">
+      <div className="flex flex-col max-sm:items-end sm:border-r border-zinc-400 text-center sm:p-0.5 sm:px-3">
+        <h2 className="leading-none mb-0.5">Score</h2>
+        <h3 className="flex flex-row items-center justify-center sm:pr-1.5 text-lg font-bold leading-4 md:mb-1 lg:mb-1.5">
           {animeData.score ? (
             <>
-              <StarIcon className="size-3" />
+              <StarIcon className="size-3 mr-0.5 mt-0.5" />
               <span>{animeData.score}</span>
             </>
           ) : (
             <span>N/A</span>
           )}
         </h3>
-        <p className="hidden md:block text-[9px] lg:text-xs">
+        <p className="hidden sm:block text-[9px] leading-none max-md:mt-1">
           {animeData.scored_by ? animeData.scored_by.toLocaleString() : "-"}{" "}
           ratings
         </p>
       </div>
-      <div className="sm:flex flex-col items-center gap-4 sm:bg-base-100 md:text-lg md:pt-2 lg:text-2xl lg:gap-3">
-        <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 lg:gap-4 px-1">
+      <div className="sm:flex flex-col items-center gap-2 sm:bg-base-100 text-sm mx-auto max-sm:mx-0 py-1">
+        <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 md:gap-2 px-1">
           <h2 className="max-sm:flex flex-col">
             <span className="ml-auto max-sm:mr-0 mr-1">Ranked</span>
-            <span className="ml-auto max-md:text-sm">
+            <span className="ml-auto">
               {animeData.rank ? `#${animeData.rank.toLocaleString()}` : "N/A"}
             </span>
           </h2>
           <h2 className="max-sm:flex flex-col">
             <span className="ml-auto max-sm:mr-0 mr-1">Popularity</span>
-            <span className="ml-auto max-md:text-sm">
+            <span className="ml-auto">
               {animeData.popularity
                 ? `#${animeData.popularity.toLocaleString()}`
                 : "N/A"}
@@ -56,7 +56,7 @@ export default function AnimePrimaryStats({
           </h2>
           <h2 className="max-sm:flex flex-col">
             <span className="ml-auto max-sm:mr-0 mr-1">Members</span>
-            <span className="ml-auto max-md:text-sm">
+            <span className="ml-auto">
               {animeData.members.toLocaleString()}
             </span>
           </h2>
@@ -71,15 +71,25 @@ export default function AnimePrimaryStats({
         </div>
 
         {/* Secondary Statistics */}
-        <div className="flex flex-row justify-center items-center gap-6 text-xs max-sm:hidden lg:text-lg">
+        <div className="flex flex-row justify-center items-center gap-6 text-[11px] max-sm:hidden leading-none">
           {animeData.season && animeData.year && (
-            <Link className="px-3 border-r">
+            <Link
+              className="px-3 border-r text-primary hover:underline"
+              href={`/seasonal?season=${animeData.season}&year=${animeData.year}`}
+            >
               {animeData.season.charAt(0).toUpperCase() +
                 animeData.season.slice(1).toLowerCase()}{" "}
               {animeData.year}
             </Link>
           )}
-          <p className="px-0">{animeData.type}</p>
+          {animeData.type && (
+            <Link
+              className="px-0 text-primary hover:underline"
+              href={`//type=${animeData.type}`}
+            >
+              {animeData.type}
+            </Link>
+          )}
           <p className="px-3 border-l">
             {animeData.studios.map((studio) => studio.name).join(", ")}
           </p>

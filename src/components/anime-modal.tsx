@@ -30,55 +30,61 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
             </span>
           </h1>
         </Link>
-        <div className="bg-base-100 rounded-lg p-3 my-1 mb-2">
+        <div className="bg-base-100 rounded-lg p-3.5 my-1 mb-2">
           <div className="flex gap-4 mb-1">
             <img
               src={anime.images.webp.large_image_url}
               alt={anime.title}
               className="w-1/3 rounded object-cover"
             />
-            <div className="flex-1 flex flex-col text-xl max-sm:text-sm md:text-2xl">
+            <div className="flex-1 flex flex-col text-xl max-sm:text-sm md:text-xl p-2">
               <div className="border-b border-zinc-500 sm:pb-2 mb-2">
-                {anime.title_english && (
-                  <span className="flex gap-1 text-base max-sm:text-[9px] leading-5">
-                    <span className="text-[10px]">🇬🇧</span>
-                    <p className="font-bold">{anime.title_english}</p>
-                  </span>
-                )}
-                {anime.title_japanese && (
-                  <span className="flex gap-1 text-base max-sm:text-[8px]">
-                    <span className="text-[10px]">🇯🇵</span>
-                    <p className="font-bold">{anime.title_japanese}</p>
-                  </span>
-                )}
+                <div className="px-1">
+                  {anime.title_english && (
+                    <span className="flex gap-1 text-base max-sm:text-[9px] leading-5">
+                      <span className="text-[10px]">🇬🇧</span>
+                      <p className="font-bold">{anime.title_english}</p>
+                    </span>
+                  )}
+                  {anime.title_japanese && (
+                    <span className="flex gap-1 text-base max-sm:text-[8px]">
+                      <span className="text-[10px]">🇯🇵</span>
+                      <p className="font-bold">{anime.title_japanese}</p>
+                    </span>
+                  )}
+                </div>
               </div>
-              <p>
-                <span className="font-bold">Score:</span> {anime.score || "N/A"}
-              </p>
-              <p>
-                <span className="font-bold">Ranked:</span>{" "}
-                {anime.rank ? `#${anime.rank.toLocaleString()}` : "N/A"}
-              </p>
-              <p>
-                <span className="font-bold">Popularity:</span>{" "}
-                {anime.popularity
-                  ? `#${anime.popularity.toLocaleString()}`
-                  : "N/A"}
-              </p>
-              <p>
-                <span className="font-bold">Members:</span>{" "}
-                {anime.members.toLocaleString()}
-              </p>
-              {anime.season && anime.year && (
+              <div className="text-base px-1">
                 <p>
-                  <span className="font-bold">First Aired:</span>{" "}
-                  {anime.season.charAt(0).toUpperCase() + anime.season.slice(1)}{" "}
-                  {anime.year}
+                  <span className="font-bold">Score:</span>{" "}
+                  {anime.score || "N/A"}
                 </p>
-              )}
-              <p>
-                <span className="font-bold">Source:</span> {anime.source}
-              </p>
+                <p>
+                  <span className="font-bold">Ranked:</span>{" "}
+                  {anime.rank ? `#${anime.rank.toLocaleString()}` : "N/A"}
+                </p>
+                <p>
+                  <span className="font-bold">Popularity:</span>{" "}
+                  {anime.popularity
+                    ? `#${anime.popularity.toLocaleString()}`
+                    : "N/A"}
+                </p>
+                <p>
+                  <span className="font-bold">Members:</span>{" "}
+                  {anime.members.toLocaleString()}
+                </p>
+                {anime.season && anime.year && (
+                  <p>
+                    <span className="font-bold">First Aired:</span>{" "}
+                    {anime.season.charAt(0).toUpperCase() +
+                      anime.season.slice(1)}{" "}
+                    {anime.year}
+                  </p>
+                )}
+                <p>
+                  <span className="font-bold">Source:</span> {anime.source}
+                </p>
+              </div>
               <div className="max-xs:hidden my-auto">
                 <div className="flex-1 flex justify-center gap-6 md:gap-8 sm:text-sm md:text-lg">
                   <p
@@ -144,7 +150,7 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
             </div>
           </div>
         </div>
-        <div className="bg-base-100 rounded-lg py-2 px-4 mb-3">
+        <div className="bg-base-100 rounded-lg mb-3">
           <Synopsis synopsis={anime.synopsis ?? "No synopsis available"} />
         </div>
         <div className="text-right">

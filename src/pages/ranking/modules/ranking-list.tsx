@@ -6,7 +6,6 @@ import RankingFilterButtons from "./ranking-filter-buttons";
 import { RankingParams } from "../RankingPage";
 import ListLayout from "../../../layout/ListLayout";
 import ButtonRow from "../../../layout/ButtonRow";
-import LoadingBar from "../../../components/loading-bar";
 import ButtonRowSkeleton from "../../../components/ButtonRowSkeleton";
 import { toast } from "sonner";
 
@@ -41,7 +40,6 @@ export default function RankingList({ filter, page }: RankingParams) {
 
   return (
     <>
-      <LoadingBar isLoading={isLoading} isFetching={isFetching} />
       <div className="flex flex-col">
         {pagination ? (
           <ButtonRow>
