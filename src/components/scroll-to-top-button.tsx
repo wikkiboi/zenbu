@@ -17,7 +17,7 @@ export default function ScrollToTopButton() {
   return (
     <button
       onClick={() => scrollToTop("smooth")}
-      className={`fixed flex items-center bottom-4 right-4 z-50 rounded-full p-2 transition-opacity duration-300 ${
+      className={`fixed flex gap-1 items-center bottom-4 right-4 z-50 rounded-full p-2.5 transition-opacity duration-300 shadow-2xl ${
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       } bg-primary text-primary-content shadow-lg hover:bg-primary/90`}
       aria-label="Scroll to top"

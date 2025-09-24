@@ -13,7 +13,8 @@ export type TopAnimeFilter =
   | "airing"
   | "upcoming"
   | "bypopularity"
-  | "favorite";
+  | "favorite"
+  | "score";
 
 export type AnimeStatus = "airing" | "complete" | "upcoming";
 

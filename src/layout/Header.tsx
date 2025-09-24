@@ -30,7 +30,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 bg-base-100">
+    <header className="sticky top-0 left-0 right-0 z-50 bg-base-100 shadow-md">
       <nav className="flex min-h-16 max-w-7xl items-center justify-center mx-auto gap-2 px-2">
         <Link
           onClick={() => scrollToTop("instant")}
@@ -131,7 +131,7 @@ export default function Header() {
           {open && (
             <ul
               tabIndex={0}
-              className="flex flex-col gap-2 dropdown-content menu p-2 shadow-2xl bg-base-300 z-[1] rounded-box w-52 max-sm:w-[97vw] translate-y-1 mx-auto mt-2"
+              className="flex flex-col gap-2 dropdown-content menu p-2 shadow-2xl bg-base-300 z-[1] rounded-box w-52 max-sm:w-[97vw] translate-y-1 mx-auto mt-2 border border-zinc-700"
             >
               <li onClick={() => setOpen(false)}>
                 <NavLink

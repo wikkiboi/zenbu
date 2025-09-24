@@ -66,15 +66,18 @@ export default function AnimeDetailPage() {
                 <div className="flex-shrink-0 w-1/3 max-sm:w-1/2">
                   <img
                     src={animeData.images.webp.large_image_url}
-                    className="rounded-lg"
+                    className="rounded-lg shadow-md"
                   />
                 </div>
 
                 <div className="flex flex-col max-sm:flex-1 max-sm:items-end gap-2">
                   <AnimePrimaryStats animeData={animeData} />
-                  <div className="flex flex-1 w-full items-center max-xs:hidden">
+                  <div className="flex my-auto pl-3 items-center max-xs:hidden justify-between ">
                     <AnimeExternalLinks animeData={animeData} />
-                    <div className="max-sm:hidden">
+                    <div className="max-sm:hidden w-1/2 m-auto">
+                      <h3 className="border-b border-zinc-400 pb-0.5 mb-2 text-sm">
+                        Trailer/PV
+                      </h3>
                       <TrailerModalButton
                         animeData={animeData}
                         setIsOpen={setIsTrailerOpen}

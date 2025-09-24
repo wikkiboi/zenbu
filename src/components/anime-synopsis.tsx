@@ -9,12 +9,12 @@ export default function Synopsis({
   const [expandedSynopsis, setExpandedSynopsis] = useState(false);
 
   return (
-    <section className="py-2 px-4">
-      <h2 className="font-bold text-lg">Synopsis</h2>
+    <section className="py-2 px-4 shadow-md rounded-lg">
+      <h2 className="font-bold text-sm sm:text-lg mb-0.5">Synopsis</h2>
       <p
         className={`${
           !expandedSynopsis ? "line-clamp-5" : ""
-        } whitespace-pre-line`}
+        } whitespace-pre-line max-sm:text-xs`}
       >
         {synopsis}
       </p>

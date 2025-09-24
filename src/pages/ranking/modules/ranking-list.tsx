@@ -8,22 +8,31 @@ import ListLayout from "../../../layout/ListLayout";
 import ButtonRow from "../../../layout/ButtonRow";
 import ButtonRowSkeleton from "../../../components/ButtonRowSkeleton";
 import { toast } from "sonner";
+import { useEffect, useState } from "react";
 
-export type TopRankingFilters = "bypopularity" | "favorite";
+export type TopRankingFilters = "bypopularity" | "favorite" | "score";
 
 export default function RankingList({ filter, page }: RankingParams) {
+  const [showRank, setShowRank] = useState(true);
+  const [showPopularity, setShowPopularity] = useState(false);
+
   const { data, isLoading, isFetching, error } = useQuery({
     queryKey: ["topAnime", filter, page],
     queryFn: () => fetchTopAnime(filter, undefined, page),
     placeholderData: keepPreviousData,
     select: (response) => {
       if (!response || !Array.isArray(response.data)) return response;
-      const sortedData = [...response.data].sort((a, b) => {
-        if (!a.rank) return 1;
-        if (!b.rank) return -1;
-        return a.rank - b.rank;
-      });
-      return { ...response, data: sortedData };
+
+      if (!filter || filter === "score") {
+        const sortedData = [...response.data].sort((a, b) => {
+          if (!a.rank) return 1;
+          if (!b.rank) return -1;
+          return a.rank - b.rank;
+        });
+        return { ...response, data: sortedData };
+      }
+
+      return response;
     },
     enabled: true,
     retryDelay: 1500,
@@ -34,6 +43,16 @@ export default function RankingList({ filter, page }: RankingParams) {
   if (error instanceof Error && !isFetching) {
     toast.error("Error fetching ranking list");
   }
+
+  useEffect(() => {
+    if (filter === "bypopularity") {
+      setShowRank(false);
+      setShowPopularity(true);
+    } else {
+      setShowRank(true);
+      setShowPopularity(false);
+    }
+  }, [filter]);
 
   const pagination = data?.pagination;
   const animeData = data?.data;
@@ -48,8 +67,10 @@ export default function RankingList({ filter, page }: RankingParams) {
             </div>
             {pagination && <PageButtons pagination={pagination} />}
             {filter && (
-              <h3 className="self-end ml-auto mr-3 text-xs max-sm:text-[8px] max-sm:hidden">
-                *Rank is sorted by Score
+              <h3 className="self-end ml-auto mr-3 max-sm:mr-1 text-xs max-sm:text-[8px]">
+                {filter !== "bypopularity"
+                  ? "*Rank is sorted by Score"
+                  : "*Rank is sorted by Popularity"}
               </h3>
             )}
           </ButtonRow>
@@ -62,7 +83,9 @@ export default function RankingList({ filter, page }: RankingParams) {
           </div>
           {filter && (
             <h3 className="self-end ml-auto mr-3 max-sm:mr-1 text-xs max-sm:text-[8px]">
-              *Rank is sorted by Score
+              {filter !== "bypopularity"
+                ? "*Rank is sorted by Score"
+                : "*Rank is sorted by Popularity"}
             </h3>
           )}
         </div>
@@ -70,7 +93,8 @@ export default function RankingList({ filter, page }: RankingParams) {
           <AnimeElements
             animeData={animeData}
             isLoading={isLoading}
-            showRank={true}
+            showRank={showRank}
+            showPopularity={showPopularity}
           />
         </ListLayout>
         {pagination ? (

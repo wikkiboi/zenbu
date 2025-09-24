@@ -43,7 +43,7 @@ export default function TypeButtons({ type }: TypeButtonProps) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="btn btn-sm gap-1.5 flex"
+        className="btn btn-sm gap-1.5 flex shadow-md"
       >
         {formatType(type)}
         <img
@@ -53,7 +53,7 @@ export default function TypeButtons({ type }: TypeButtonProps) {
         />
       </button>
       {open && (
-        <div className="absolute menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md -translate-x-3">
+        <div className="absolute menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md -translate-x-3 border border-zinc-600">
           {animeTypes.map((type) => (
             <Link
               to="."

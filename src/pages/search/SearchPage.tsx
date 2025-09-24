@@ -4,7 +4,7 @@ import SearchList from "./search-list";
 
 export default function SearchPage() {
   return (
-    <div>
+    <div className="max-w-7xl mx-auto">
       <SearchBar />
       <ParamsList />
       <SearchList />

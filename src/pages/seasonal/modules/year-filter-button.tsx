@@ -7,9 +7,12 @@ export default function YearFilterButton() {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const { year: searchYear } = useSearch({ from: "/seasonal" });
+  const { year: searchYear, season: searchSeason } = useSearch({
+    from: "/seasonal",
+  });
 
   const currentYear = searchYear ?? getCurrentDate().year;
+  const currentSeason = searchSeason ?? "winter";
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -26,8 +29,8 @@ export default function YearFilterButton() {
 
   const current = new Date().getFullYear();
   const years = Array.from(
-    { length: current - 2009 },
-    (_, i) => 2010 + i
+    { length: current - 1998 },
+    (_, i) => 1999 + i
   ).reverse();
 
   return (
@@ -45,22 +48,25 @@ export default function YearFilterButton() {
         />
       </button>
       {open && (
-        <div className="absolute menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md max-h-60 overflow-y-auto">
-          {years.map((year) => (
-            <Link
-              to="."
-              key={year}
-              className={`btn btn-ghost ${
-                currentYear === year
-                  ? "bg-secondary text-secondary-content"
-                  : ""
-              } mb-1`}
-              search={{ year, page: 1 }}
-              onClick={() => setOpen(false)}
-            >
-              {year}
-            </Link>
-          ))}
+        <div className="absolute menu bg-base-300 rounded-box z-[1] mt-1 shadow-md max-h-60 border border-zinc-600">
+          <ul className="flex flex-col overflow-y-auto">
+            {years.map((year) => (
+              <li key={year}>
+                <Link
+                  to="."
+                  className={`btn-ghost btn m-auto ${
+                    currentYear === year
+                      ? "bg-secondary text-secondary-content"
+                      : ""
+                  } mb-1`}
+                  search={{ season: currentSeason, year, page: 1 }}
+                  onClick={() => setOpen(false)}
+                >
+                  {year}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

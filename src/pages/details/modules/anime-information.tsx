@@ -7,7 +7,7 @@ interface AnimeInformationProps {
 export default function AnimeInformation({ animeData }: AnimeInformationProps) {
   return (
     <>
-      <div className="flex sm:justify-center gap-6 mb-4">
+      <div className="flex justify-center translate-x-8 sm:-translate-x-3 md:translate-x-0 gap-6 mb-4">
         <div className="flex flex-col gap-2 text-sm">
           <p className="flex flex-col">
             <span className="text-zinc-400">Broadcast</span>
@@ -49,7 +49,7 @@ export default function AnimeInformation({ animeData }: AnimeInformationProps) {
         </div>
       </div>
 
-      <p className="flex flex-col text-sm">
+      <p className="flex flex-col text-sm px-2">
         <span className="text-zinc-400">Producers</span>
         <span>
           {animeData.producers.map((producer) => producer.name).join(", ")}

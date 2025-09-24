@@ -9,7 +9,7 @@ interface ListLayoutProps {
 export default function ListLayout({ children, isFetching }: ListLayoutProps) {
   return (
     <div
-      className={`grid lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7 sm:grid-cols-3 grid-cols-3 mx-auto max-w-7xl rounded-xl p-4 max-sm:p-2 max-md:p-3 transition-all duration-500 items-start bg-base-100 ${
+      className={`grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 mx-auto max-w-7xl rounded-xl p-3 sm:p-4 items-start bg-base-100 shadow-md ${
         isFetching ? "opacity-50" : "opacity-100"
       }`}
     >

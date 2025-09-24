@@ -15,7 +15,7 @@ export default function AnimeExternalLinks({
     <div className="flex flex-col flex-wrap max-xs:flex-row max-xs:justify-center gap-2 max-w-64 p-2 pb-0 max-sm:mx-auto">
       <a
         href={animeData.url}
-        className="flex group p-3 max-sm:pb-1.5 max-sm:pt-1 bg-base-200 rounded-lg justify-center items-center transition-colors hover:bg-secondary hover:text-secondary-content gap-1"
+        className="flex group p-3 max-sm:pb-1.5 max-sm:pt-1 bg-base-200 rounded-lg justify-center items-center transition-colors hover:bg-secondary hover:text-secondary-content gap-1 shadow-md"
       >
         <img
           src={myAnimeList}
@@ -35,7 +35,7 @@ export default function AnimeExternalLinks({
           return (
             <a
               href={link.url}
-              className="flex flex-row gap-1 p-3 max-sm:py-1.5 bg-base-200 rounded-lg justify-center items-center text-xs transition-colors hover:bg-secondary hover:text-secondary-content truncate"
+              className="flex flex-row gap-1 p-3 max-sm:py-1.5 bg-base-200 rounded-lg justify-center items-center text-xs transition-colors hover:bg-secondary hover:text-secondary-content truncate shadow-md"
               key={link.url}
             >
               {link.name.includes("Official") && (

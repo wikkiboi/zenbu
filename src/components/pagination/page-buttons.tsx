@@ -12,7 +12,7 @@ export default function PageButtons({ pagination }: PageButtonProps) {
       {pagination && (
         <>
           {current_page >= 3 && (
-            <div className="tabs tabs-boxed tabs-sm rounded-lg bg-[#1f202a] items-center">
+            <div className="tabs tabs-boxed tabs-sm rounded-lg bg-[#1f202a] items-center shadow-md">
               <PageLink
                 page={1}
                 lastPage={last_visible_page}
@@ -22,7 +22,7 @@ export default function PageButtons({ pagination }: PageButtonProps) {
           )}
 
           <div
-            className="bg-[#1f202a] flex tabs tabs-boxed tabs-sm items-center gap-1"
+            className="bg-[#1f202a] flex tabs tabs-boxed tabs-sm items-center gap-1 shadow-md"
             role="tablist"
           >
             <PageLink
@@ -42,7 +42,7 @@ export default function PageButtons({ pagination }: PageButtonProps) {
             />
           </div>
           {current_page <= last_visible_page - 2 && (
-            <div className="tabs tabs-boxed tabs-sm rounded-lg bg-[#1f202a] items-center">
+            <div className="tabs tabs-boxed tabs-sm rounded-lg bg-[#1f202a] items-center shadow-md">
               <PageLink
                 page={last_visible_page}
                 lastPage={last_visible_page}

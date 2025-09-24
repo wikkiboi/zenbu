@@ -11,7 +11,7 @@ interface AnimeModalProps {
 export default function AnimeModal({ anime }: AnimeModalProps) {
   return (
     <>
-      <div className="modal-box bg-neutral p-4 max-w-prose max-sm:pb-2">
+      <div className="modal-box bg-neutral p-4 max-w-prose max-sm:pb-2 border border-zinc-600">
         <form method="dialog" className="modal-backdrop">
           <button className="btn btn-sm btn-circle absolute right-2 top-2 bg-transparent border-none shadow-none">
             ✕
@@ -23,38 +23,40 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
           to={`/anime/${anime.mal_id}`}
           className="inline-block hover:underline ml-1 z-1"
         >
-          <h1 className="inline-block text-lg font-extrabold hover:underline">
+          <h1 className="inline-block md:text-lg font-extrabold hover:underline">
             {anime.title}
             <span className="inline-block w-[1em] h-[1em] ml-1 align-text-bottom">
               <LinkIcon className="size-3.5" />
             </span>
           </h1>
         </Link>
-        <div className="bg-base-100 rounded-lg p-3.5 my-1 mb-2">
-          <div className="flex gap-4 mb-1">
-            <img
-              src={anime.images.webp.large_image_url}
-              alt={anime.title}
-              className="w-1/3 rounded object-cover"
-            />
-            <div className="flex-1 flex flex-col text-xl max-sm:text-sm md:text-xl p-2">
-              <div className="border-b border-zinc-500 sm:pb-2 mb-2">
+        <div className="bg-base-100 rounded-lg p-3.5 my-1 mb-2 shadow-md">
+          <div className="flex max-xs:gap-1 gap-4 mb-1">
+            <figure className="w-1/3 max-xs:w-2/5 h-auto">
+              <img
+                src={anime.images.webp.large_image_url}
+                alt={anime.title}
+                className="rounded object-cover"
+              />
+            </figure>
+            <div className="flex-1 flex flex-col text-sm md:text-xl gap-2">
+              <div className="border-b border-zinc-500 sm:pb-2">
                 <div className="px-1">
                   {anime.title_english && (
-                    <span className="flex gap-1 text-base max-sm:text-[9px] leading-5">
+                    <span className="flex gap-1 items-center text-base max-sm:text-[10px] max-xs:text-[7px] leading-normal">
                       <span className="text-[10px]">🇬🇧</span>
                       <p className="font-bold">{anime.title_english}</p>
                     </span>
                   )}
                   {anime.title_japanese && (
-                    <span className="flex gap-1 text-base max-sm:text-[8px]">
+                    <span className="flex items-center gap-1 text-base max-sm:text-[10px] max-xs:text-[6px] leading-normal mb-1">
                       <span className="text-[10px]">🇯🇵</span>
                       <p className="font-bold">{anime.title_japanese}</p>
                     </span>
                   )}
                 </div>
               </div>
-              <div className="text-base px-1">
+              <div className="text-sm max-sm:text-xs max-xs:text-[10px] leading-normal max-xs:leading-snug px-1">
                 <p>
                   <span className="font-bold">Score:</span>{" "}
                   {anime.score || "N/A"}
@@ -73,6 +75,11 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
                   <span className="font-bold">Members:</span>{" "}
                   {anime.members.toLocaleString()}
                 </p>
+                <p>
+                  <span className="font-bold">Source:</span> {anime.source}
+                </p>
+              </div>
+              <div className="text-sm max-sm:text-xs max-xs:text-[10px] leading-normal max-xs:leading-snug px-1">
                 {anime.season && anime.year && (
                   <p>
                     <span className="font-bold">First Aired:</span>{" "}
@@ -82,11 +89,16 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
                   </p>
                 )}
                 <p>
-                  <span className="font-bold">Source:</span> {anime.source}
+                  <span className="font-bold">Aired: </span>
+                  <span>{anime.aired.string ?? "N/A"}</span>
+                </p>
+                <p>
+                  <span className="font-bold">Broadcast: </span>
+                  <span>{anime.broadcast.string ?? "NA"}</span>{" "}
                 </p>
               </div>
               <div className="max-xs:hidden my-auto">
-                <div className="flex-1 flex justify-center gap-6 md:gap-8 sm:text-sm md:text-lg">
+                <div className="flex justify-center gap-3 md:gap-8 text-sm md:text-lg">
                   <p
                     className={`${
                       anime.status === "Not yet aired"
@@ -118,8 +130,8 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
               </div>
             </div>
           </div>
-          <div className="xs:hidden my-auto">
-            <div className="flex-1 flex justify-center gap-6">
+          <div className="xs:hidden my-auto text-sm">
+            <div className="flex justify-center gap-6">
               <p
                 className={`${
                   anime.status === "Not yet aired"
@@ -157,7 +169,7 @@ export default function AnimeModal({ anime }: AnimeModalProps) {
           <Link
             onClick={() => scrollToTop("instant")}
             to={`/anime/${anime.mal_id}`}
-            className="btn btn-sm btn-primary"
+            className="btn btn-sm btn-primary shadow-lg max-sm:text-xs"
           >
             View Full Details
           </Link>

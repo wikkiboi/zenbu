@@ -9,6 +9,7 @@ interface AnimeElementProps {
   isLoading: boolean;
   elementCount?: number;
   showRank?: boolean;
+  showPopularity?: boolean;
 }
 
 function ListSkeleton() {
@@ -31,6 +32,7 @@ export default function AnimeElements({
   isLoading,
   elementCount = 25,
   showRank = false,
+  showPopularity = false,
 }: AnimeElementProps) {
   const navigate = useNavigate();
   // Filter out duplicate elements
@@ -62,6 +64,7 @@ export default function AnimeElements({
                     }}
                     key={anime.mal_id}
                     title={anime.title}
+                    className="max-sm:mb-1 mb-2"
                   >
                     <ImageWithTitle
                       key={anime.mal_id}
@@ -69,6 +72,8 @@ export default function AnimeElements({
                       alt={anime.title}
                       showRank={showRank}
                       rank={showRank ? anime.rank : undefined}
+                      showPopularity={showPopularity}
+                      popularity={showPopularity ? anime.popularity : undefined}
                     />
                   </button>
                   <div className="flex gap-0.5 justify-center">

@@ -15,14 +15,14 @@ export default function SeasonalPage() {
 
   return (
     <div className="flex flex-col">
-      <h1 className="mx-auto text-4xl font-bold p-1 cursor-default max-xs:mb-4">
+      <h1 className="mx-auto text-4xl font-bold p-1 cursor-default mb-4">
         Top Seasonal
       </h1>
-      {year && season && (
+      {/* {year && season && (
         <h2 className="text-lg mx-auto max-xs:hidden capitalize">
           {season} {year}
         </h2>
-      )}
+      )} */}
       <SeasonalList year={year} season={season} page={page} />
     </div>
   );

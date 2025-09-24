@@ -63,7 +63,7 @@ export default function ShortSearchBar({
 
   return (
     <dialog id="search-modal" className="modal" ref={modalRef}>
-      <div className="modal-box pb-2 bg-neutral">
+      <div className="modal-box pb-2 bg-neutral border border-zinc-500">
         <h1 className="font-bold mb-3">Search</h1>
         <form method="dialog" className="modal-backdrop">
           <button
@@ -77,16 +77,14 @@ export default function ShortSearchBar({
           <input
             id="search-input"
             type="text"
-            className={`input input-bordered rounded-xl w-full mb-2 ${
+            className={`input input-bordered rounded-xl w-full mb-2 shadow-md ${
               isFetching && "opacity-70"
             }`}
             onChange={handleChange}
             value={searchQuery}
             placeholder="Search anime..."
           ></input>
-          {debouncedQuery.length > 0 && (
-            <ShortSearchResults searchData={searchData} />
-          )}
+          {searchData && <ShortSearchResults searchData={searchData} />}
           <div className="ml-auto mr-1">
             <Link
               className="link link-hover text-xs opacity-40"

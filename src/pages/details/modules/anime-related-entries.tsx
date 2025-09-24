@@ -17,10 +17,8 @@ export default function AnimeRelatedEntries({
 }: AnimeRelatedEntriesProps) {
   const [expandedRelations, setExpandedRelations] = useState(false);
 
-  console.log(animeData.relations);
-
   return (
-    <section className="bg-base-100 rounded-lg py-3 px-4">
+    <section className="bg-base-100 rounded-lg py-3 px-4 shadow-md">
       <h1 className="font-bold mb-1">Related Entries</h1>
       {animeData.relations && animeData.relations.length > 0 ? (
         animeData.relations.map((relation) => {

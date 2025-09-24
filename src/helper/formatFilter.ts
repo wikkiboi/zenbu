@@ -1,6 +1,6 @@
 import { TopRankingFilters } from "../pages/ranking/modules/ranking-list";
 
-export const formatFilter = (filter: TopRankingFilters | "score"): string => {
+export const formatFilter = (filter: TopRankingFilters): string => {
   if (filter === "bypopularity") {
     return "By Popularity";
   }

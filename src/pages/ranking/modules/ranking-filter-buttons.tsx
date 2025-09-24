@@ -7,7 +7,7 @@ interface RankingFilterProps {
   filter: TopRankingFilters | undefined;
 }
 
-const rankingFilters: (TopRankingFilters | "score")[] = [
+const rankingFilters: TopRankingFilters[] = [
   "score",
   "bypopularity",
   "favorite",
@@ -39,7 +39,7 @@ export default function RankingFilterButtons({ filter }: RankingFilterProps) {
     >
       <button
         tabIndex={0}
-        className="btn btn-sm flex"
+        className="btn btn-sm flex shadow-md"
         onClick={() => setOpen(!open)}
       >
         {filter ? formatFilter(filter) : "Score"}
@@ -50,7 +50,7 @@ export default function RankingFilterButtons({ filter }: RankingFilterProps) {
         />
       </button>
       {open && (
-        <div className="dropdown-content menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md -translate-x-3">
+        <div className="dropdown-content menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md -translate-x-3 border border-zinc-600">
           {rankingFilters.map((filter) => {
             if (filter === "score") {
               return (

@@ -24,7 +24,7 @@ export default function ShortSearchResults({
               <div className="flex" key={search.mal_id}>
                 <Link
                   to={`/anime/${search.mal_id}`}
-                  className="flex btn-ghost rounded p-1 transition duration-200 ease-in-out w-full"
+                  className="flex btn-ghost rounded-lg p-1 transition duration-200 ease-in-out w-full"
                   onClick={() => {
                     const modal = document.getElementById(
                       "search-input"
@@ -35,10 +35,10 @@ export default function ShortSearchResults({
                 >
                   <img
                     src={search.images.webp.image_url}
-                    className="w-8 aspect-[7/10] object-cover mr-2"
+                    className="w-9 aspect-[7/10] object-cover mr-2 rounded"
                   />
                   <div className="flex flex-col w-10/12 md:11/12">
-                    <h1 className="font-bold text-sm truncate overflow-hidden text-ellipses hover:underline">
+                    <h1 className="font-bold text-sm truncate overflow-hidden text-ellipses">
                       {search.title_english || search.title}
                     </h1>
                     <h2 className="text-xs">{`(${search.type}, ${year})`}</h2>

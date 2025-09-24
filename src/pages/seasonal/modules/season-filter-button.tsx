@@ -7,9 +7,12 @@ export default function SeasonFilterButton() {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const { season: searchSeason } = useSearch({ from: "/seasonal" });
+  const { season: searchSeason, year: searchYear } = useSearch({
+    from: "/seasonal",
+  });
 
   const currentSeason = searchSeason ?? getCurrentDate().season;
+  const currentYear = searchYear ?? getCurrentDate().year;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -29,7 +32,7 @@ export default function SeasonFilterButton() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="btn btn-sm gap-0.5 flex capitalize max-sm:text-xs"
+        className="btn btn-sm gap-0.5 flex capitalize max-sm:text-xs shadow-md"
       >
         {currentSeason}
         <img
@@ -39,7 +42,7 @@ export default function SeasonFilterButton() {
         />
       </button>
       {open && (
-        <div className="absolute menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md -translate-x-3">
+        <div className="absolute menu bg-base-300 rounded-box z-[1] p-2 mt-1 shadow-md -translate-x-3 border border-zinc-600">
           {["spring", "winter", "summer", "fall"].map((season) => (
             <Link
               to="."
@@ -49,7 +52,7 @@ export default function SeasonFilterButton() {
                   ? "bg-secondary text-secondary-content"
                   : ""
               } mb-1`}
-              search={{ season, page: 1 }}
+              search={{ season, year: currentYear, page: 1 }}
               onClick={() => setOpen(false)}
             >
               {season}
