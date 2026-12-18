@@ -3,8 +3,8 @@ export default function Footer() {
     <footer className="text-center min-h-[100px] py-4">
       <div>
         Powered by{" "}
-        <a href="https://jikan.moe/" className="underline">
-          Jikan API
+        <a href="https://api.tenrai.org/v1" className="underline">
+          Tenrai API
         </a>
       </div>
       Deployed on{" "}

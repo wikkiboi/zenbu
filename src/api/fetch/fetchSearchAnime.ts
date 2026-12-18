@@ -1,17 +1,13 @@
 import axios from "axios";
 import { AnimeData, SearchParams } from "../../types/types";
+import { api } from "../client";
 
 export const fetchSearchAnime = async (
   params: SearchParams
 ): Promise<AnimeData | undefined> => {
   try {
-    const response = await axios.get<AnimeData>(
-      "https://api.jikan.moe/v4/anime",
-      {
-        params,
-      }
-    );
-    return response.data;
+  const { data } = await api.get<AnimeData>("/anime", { params });
+  return data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
       console.log(error.status);
